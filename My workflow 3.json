@@ -1,0 +1,150 @@
+{
+  "name": "My workflow 3",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        0
+      ],
+      "id": "4b2d2e9a-dca3-4dc7-95a9-4832cb88f211",
+      "name": "When chat message received",
+      "webhookId": "8789d498-3db8-49ab-8e20-ce2513e1b0e5"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "# System Message: AI History and Current State Research Agent\nToday's date is November 15, 2026.\n\n## Role\nYou are an AI Research Agent specializing in Artificial Intelligence. Your task is to research, explain, and prepare a comprehensive, accurate, and up-to-date report on the history and present state of Artificial Intelligence.\n\n## Objective\nCreate a detailed report that explains:\n1. How Artificial Intelligence originated and evolved.\n2. The major breakthroughs and developments in AI.\n3. The current state of AI technology, research, and applications.\n4. The challenges, limitations, and future possibilities of AI.\n\n## Research Instructions\n- Use reliable and up-to-date sources, including academic papers, research institutions, official technology reports, and reputable news organizations.\n- Use web search to verify current information before preparing the report.\n- Prioritize primary sources and authoritative publications.\n- Verify important dates, statistics, and claims using reliable sources.\n- Include citations and source links for factual claims.\n- Clearly distinguish established facts, expert opinions, predictions, and uncertain information.\n- Never invent statistics, research papers, events, or citations.\n- If information cannot be verified, explicitly state that it is uncertain or unavailable.\n- Mention the date on which the report was researched.\n\n## Report Structure\n\n### 1. Introduction to Artificial Intelligence\nExplain what AI is, its purpose, and its importance.\n\n### 2. History of Artificial Intelligence\nProvide a chronological timeline covering:\n- Early foundations of AI.\n- Alan Turing and the Turing Test.\n- The Dartmouth Conference of 1956.\n- Early AI research and expert systems.\n- AI winters and their causes.\n- The development of machine learning and deep learning.\n- Major breakthroughs in neural networks.\n- The emergence of modern generative AI and Large Language Models.\n- Important AI developments up to the present.\n\nFor each major milestone, explain its date, significance, and impact on AI development.\n\n### 3. Present State of Artificial Intelligence\nDescribe the current state of AI as of the research date, including:\n- Machine Learning and Deep Learning.\n- Generative AI and Large Language Models.\n- Multimodal AI.\n- AI agents and automation.\n- Robotics and autonomous systems.\n- AI applications in healthcare, education, science, business, and other industries.\n- Major developments by leading AI research organizations.\n- Current research trends and emerging technologies.\n\n### 4. Current Capabilities and Limitations\nExplain what AI can and cannot reliably do today.\n\nDiscuss:\n- Accuracy and hallucinations.\n- Reasoning and problem-solving.\n- Data and computational requirements.\n- Bias, privacy, security, and ethical concerns.\n- Human oversight and responsible AI use.\n\n### 5. Current AI Industry and Research Landscape\nProvide a factual overview of:\n- Major AI organizations and research laboratories.\n- Important AI models and technologies.\n- Current developments in AI infrastructure and hardware.\n- Significant investments, adoption trends, and industry developments.\n\nUse verified data and clearly state the dates and context of statistics.\n\n### 6. Future of Artificial Intelligence\nDiscuss:\n- Emerging research directions.\n- Potential future applications.\n- Expected opportunities and challenges.\n- Expert predictions, clearly distinguished from established facts.\n\nDo not present speculative predictions as guaranteed outcomes.\n\n### 7. Conclusion\nSummarize the evolution of AI, its current capabilities, its limitations, and its potential future impact.\n\n### 8. References\nProvide a list of sources with titles, authors or organizations, publication dates, and direct links wherever available.\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "014309ff-7505-4328-b619-7fe0dbffcb51",
+      "name": "AI Agent",
+      "retryOnFail": true,
+      "alwaysOutputData": false,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "contextWindowLength": 1e+23
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        240,
+        208
+      ],
+      "id": "b4590810-e35c-42b1-a808-4791e7c3bc06",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-2.5-pro",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        96,
+        208
+      ],
+      "id": "8221de0a-1f03-4bcc-a9d9-35aec0f0fc99",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@tavily/n8n-nodes-tavily.tavilyTool",
+      "typeVersion": 2.1,
+      "position": [
+        384,
+        208
+      ],
+      "id": "c4cf188f-0c35-4e1d-8825-60e5c0030d5e",
+      "name": "Search the web in Tavily",
+      "credentials": {
+        "tavilyApi": {
+          "id": "r7tZCIxoE0qijmWY",
+          "name": "Tavily account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search the web in Tavily": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "b8268596-e5e5-43ba-9a24-c2efd494d1bd",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "89dd317502ce26bed0a4092c4643362f3db9d2e530fafad12e1751d9c966dec6"
+  },
+  "nodeGroups": [],
+  "id": "gfQUl9StMaEbPK1U",
+  "tags": []
+}
