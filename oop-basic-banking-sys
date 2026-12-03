@@ -1,0 +1,27 @@
+
+class Bankacc:
+    def __init__(self,name,bal ):
+        self.name = name 
+        self.bal = bal
+        
+    def Withdrawl(self,amm):
+        # self.amm = amm
+        if self.bal > amm:
+            self.bal = self.bal - amm
+            print(self.bal)
+
+
+    def Deposit(self,amm):
+        # self.amm = amm
+        self.bal = self.bal + amm
+        print(self.bal)
+
+
+    def CurrentBal(self):
+        print(self.bal)
+
+
+b1 = Bankacc("Sheru bhai", 4000 )
+b1.Deposit(400)
+b1.Withdrawl(3000)
+b1.CurrentBal()
